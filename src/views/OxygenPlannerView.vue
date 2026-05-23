@@ -32,16 +32,16 @@
     <div class="card">
       <h3>Results</h3>
       <p class="result-stat">
-        Oxygen demand: <span class="result-value">{{ oxygenDemand }} g/s</span>
+        Oxygen demand: <span class="result-value">{{ oxygenDemand.toFixed(3) }} g/s</span>
       </p>
       <p class="result-stat">
-        Required {{ selectedProducer.name }} count: <span class="result-value">{{ requiredProducers }}</span>
+        Required {{ selectedProducer.name }} count: <span class="result-value">{{ requiredProducers.toFixed(3) }}</span>
       </p>
       <p class="result-stat">
-        Total oxygen supply: <span class="result-value">{{ oxygenSupply }} g/s</span>
+        Total oxygen supply: <span class="result-value">{{ oxygenSupply.toFixed(3) }} g/s</span>
       </p>
       <p class="result-stat">
-        Surplus / deficit: <span class="result-value">{{ surplus }} g/s</span>
+        Surplus / deficit: <span class="result-value">{{ surplus.toFixed(3) }} g/s</span>
       </p>
       <p class="status-chip">{{ status }}</p>
     </div>

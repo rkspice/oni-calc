@@ -9,7 +9,7 @@ export interface OxygenProducer {
 }
 
 export function calculateOxygenDemand(consumer: OxygenConsumer, dupeCount: number): number {
-  return Math.max(0, consumer.oxygenConsumptionGPerS * dupeCount)
+  return -Math.max(0, consumer.oxygenConsumptionGPerS * dupeCount)
 }
 
 export function calculateOxygenSupply(producer: OxygenProducer, producerCount: number): number {
@@ -25,7 +25,7 @@ export function calculateRequiredProducers(
   if (producer.oxygenProductionGPerS <= 0) {
     return 0
   }
-  return Math.ceil(demand / producer.oxygenProductionGPerS)
+  return Math.abs(demand) / producer.oxygenProductionGPerS
 }
 
 export function calculateSurplus(
@@ -34,5 +34,5 @@ export function calculateSurplus(
   producer: OxygenProducer,
   producerCount: number,
 ): number {
-  return calculateOxygenSupply(producer, producerCount) - calculateOxygenDemand(consumer, dupeCount)
+  return calculateOxygenSupply(producer, producerCount) + calculateOxygenDemand(consumer, dupeCount)
 }

@@ -7,7 +7,7 @@ export const BASE_DUPE: OxygenConsumer = {
 
 export const ALVEO_VERA: OxygenProducer = {
   name: 'Alveo Vera',
-  oxygenProductionGPerS: 55,
+  oxygenProductionGPerS: 30,
 }
 
 export const OXYGEN_PRODUCERS = [ALVEO_VERA] as const
